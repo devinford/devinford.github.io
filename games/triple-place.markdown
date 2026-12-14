@@ -60,11 +60,30 @@ redirect_from:
 .mode-button.active:hover {
   background: #666;
 }
-#clear-puzzle:hover {
+#reset-button {
+  padding: 6px 12px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  margin: auto 10px auto auto;
+}
+#reset-button:hover {
   background: #c82333 !important;
 }
 #game-canvas {
   touch-action: none;
+}
+
+#timer-display {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #eee;
 }
 
 #canvas-container {
@@ -72,8 +91,13 @@ redirect_from:
   margin: 0 auto;
 }
 
+#game-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
 @media (min-width: 800px) {
-  #canvas-container {
+  #game-container {
     width: 80%;
     margin: 0 auto;
   }
@@ -83,22 +107,24 @@ redirect_from:
 <div id="puzzle-title"></div>
 <div id="puzzle-description"></div>
 <div id="puzzle-prompt"></div>
-<div id="timer-display" style="text-align: center; margin: 10px 0; font-size: 18px; font-weight: bold;">00:00</div>
+<div id="game-container">
+  <div style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%;">
+    <div id="timer-display" style="grid-column: 2;">00:00</div>
+    <button id="reset-button" style="grid-column: 3; justify-self: end">RESET</button>
+  </div>
 
-<div id="puzzle-title"></div>
-<div>
-  <div id="canvas-container">
-    <canvas id="game-canvas" style="width: 100%; aspect-ratio: 1;"></canvas>
+  <div id="puzzle-title"></div>
+  <div>
+    <div id="canvas-container">
+      <canvas id="game-canvas" style="width: 100%; aspect-ratio: 1;"></canvas>
+    </div>
+    <div class="mode-buttons">
+      <button id="mode-write" class="mode-button active">Write</button>
+      <button id="mode-erase" class="mode-button">Erase</button>
+      <button id="mode-note" class="mode-button">Note</button>
+      <button id="mode-note-erase" class="mode-button">Note Erase</button>
+    </div>
   </div>
-  <div class="mode-buttons" style="width: 80%; margin: 0 auto;">
-    <button id="mode-write" class="mode-button active">Write</button>
-    <button id="mode-erase" class="mode-button">Erase</button>
-    <button id="mode-note" class="mode-button">Note</button>
-    <button id="mode-note-erase" class="mode-button">Note Erase</button>
-  </div>
-</div>
-<div style="text-align: center; margin: 10px 0;">
-  <button id="clear-puzzle" style="padding: 6px 12px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Clear Puzzle</button>
 </div>
 
 <details>
@@ -1397,8 +1423,8 @@ If you're interested in the development process for this game, I have a post des
   }
 
   function setupClearButton() {
-    document.getElementById('clear-puzzle').addEventListener('click', () => {
-      if(confirm('Are you sure you want to clear this puzzle? This will reset all progress.')) {
+    document.getElementById('reset-button').addEventListener('click', () => {
+      if(confirm('Are you sure you want to clear this puzzle?')) {
         clearPuzzleState();
       }
     });
@@ -1849,7 +1875,7 @@ If you're interested in the development process for this game, I have a post des
   });
 
   const cacheBuster = "{{ site.time | date: '%s' }}";
-  const puzzleFilePath = `../../assets/json/${gameName}.json`;
+  const puzzleFilePath = `/assets/json/${gameName}.json`;
   const files = [`${puzzleFilePath}?v=${cacheBuster}`];
   Promise.all(
     files.map(file =>
