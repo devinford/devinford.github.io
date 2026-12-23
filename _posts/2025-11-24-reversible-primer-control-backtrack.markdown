@@ -999,7 +999,7 @@ minimum_found: flash {
     smaller_found: flash {
       // Iterate over all values that follow this one in the list,
       // and see if any are smaller.
-      int j <- 0;
+      int j <- i + 1;
       for(j == i + 1 => j == list.count) {
         given(list[j] < list[i]) {
           expose(smaller_found) {
@@ -1022,10 +1022,10 @@ minimum_found: flash {
     }
 
     i @+ 1;
+  }
 
-    expose {
-      result <- -1;
-    }
+  expose {
+    result <- -1;
   }
 }
 ```
