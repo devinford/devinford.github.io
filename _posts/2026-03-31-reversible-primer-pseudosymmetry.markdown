@@ -1003,7 +1003,7 @@ graph TB
 ```
 
 We also have some inference rules in the other direction. If a function is both
-a forward involution and a Reverse involution, then it has redo symmetry. If it
+a forward involution and a reverse involution, then it has redo symmetry. If it
 possesses any other combination of two of these symmetries, then it must
 possess all six.
 
