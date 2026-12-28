@@ -117,6 +117,15 @@ are there?
 
 ### Counting Universal Reversible Logic Gates
 
+A set of logic gates is called "universal" if, for any other logic gate with any
+number of inputs and outputs, it is possible to construct a circuit using gates
+from the universal set that simulates that gate. In reversible computing, these
+circuits are generally allowed to accept some additional constant input bits
+(called "ancilla"), and are allowed to emit additional garbage output bits. If
+there is a universal set of logic gates that contains only one gate, then that
+gate is a "universal gate", capable of implementing any logical circuit with
+only copies of itself.
+
 Unfortunately, to the best of my knowledge, there isn't a simple formula for the
 number of universal gates with a particular number of inputs and outputs,
 reversible or otherwise. However, it turns out that doing a simple brute force
@@ -676,7 +685,7 @@ as long as they are both equal.
     - `Output 2 = Input 2 XOR (Input 1 AND (Input 2 XNOR Input 3))`
     - `Output 3 = Input 3 XOR (Input 1 AND (Input 2 XNOR Input 3))`
 - Implementing Universal Set of Gates:
-    - [x, y, x] => [x, y NIMPLY x, x NAND y]
+    - [x, y, T] => [x, y NIMPLY x, x NAND y]
     - [T, T, x] => [T, NOT x, F]
 
 Just as we have our three pretenders to the throne of the swap gate, we have two

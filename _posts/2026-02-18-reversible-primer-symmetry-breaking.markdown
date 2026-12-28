@@ -182,7 +182,7 @@ flash {
 }
 
 printline("The current value of `text` is: '{}'", text);
-// It's unclear what this line should print, or if will even execute.
+// It's unclear what this line should print, or if it will even execute.
 ```
 
 Since we don't know what `readline` does in reverse, there is no way to
@@ -356,7 +356,7 @@ terms of the half-toggles, such as the `fdo` and `rdo` statements.
 
 The half-toggles performed negation when executed in one direction and did
 nothing when executed in the other direction, but what if we could extend this
-to any behavior we chosoe? For example, what if we could make a block of code
+to any behavior we choose? For example, what if we could make a block of code
 that would only run if code was executing forward? This is what `fdo` and `rdo`
 provide.
 
@@ -415,7 +415,7 @@ temp -> false;
 ```
 
 Since `forward_half_toggle` breaks symmetry, it doesn't clean up after itself
-when you backtrack through it, which leads to an error-being raised when you
+when you backtrack through it, which leads to an error being raised when you
 attempt to clear the `temp` variable.
 
 However, it's to be expected to a certain extent that initiating backtracking
@@ -578,7 +578,7 @@ flash {
 }
 
 printline("The current value of `text` is: '{}'", text);
-// It's unclear what this line should print, or if will even execute.
+// It's unclear what this line should print, or if it will even execute.
 ```
 
 We're stuck, because it's unclear what `text <- readline();` does in reverse.
